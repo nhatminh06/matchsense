@@ -7,7 +7,7 @@ RUN go mod download
 COPY services/event-api/. .
 RUN CGO_ENABLED=0 GOOS=linux go build -o event-api .
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache add ca-certificates && \
     adduser -D -u 10001 app
 WORKDIR /app
